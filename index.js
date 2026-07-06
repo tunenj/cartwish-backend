@@ -20,6 +20,9 @@ mongoose.connect(process.env.MONGO_URI)
 app.use(express.json());
 app.use(cookieParser());
 
+// To make the image accessible via URL
+app.use("/uploads/category", express.static("uploads/category"));
+
 app.use("/api/user", userRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/category", categoryRoutes);
